@@ -309,8 +309,7 @@ export default function IndustriesShowcase() {
                     <motion.li
                       key={solution.heading}
                       variants={contentFade}
-                      className="text-[15px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.48] text-[#111111]"
-                    >
+                      className="text-[15px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.48] text-[#111111]">
                       <span className="font-bold text-black">
                         {solution.heading}
                       </span>{" "}
