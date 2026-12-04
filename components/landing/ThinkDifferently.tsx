@@ -19,6 +19,7 @@ const defaultNodes: ThinkNode[] = [
   { bold: "Resolution over SLA theatre" },
 ];
 
+// Desktop zigzag node positions (5 nodes)
 const desktopPositions = [
   { labelLeft: "2%", labelTop: 95, labelWidth: 200, dotLeft: "calc(8% - 15px)", dotTop: 156, isTop: true },
   { labelLeft: "20%", labelTop: 335, labelWidth: 250, dotLeft: "calc(37% - 15px)", dotTop: 306, isTop: false },
@@ -27,6 +28,10 @@ const desktopPositions = [
   { labelLeft: "84%", labelTop: 150, labelWidth: 180, dotLeft: "calc(88% - 15px)", dotTop: 156, isTop: true },
 ];
 
+// Horizontal timeline (5 nodes: dot-above/label-below, dot-below/label-above, alternating)
+// Container height: 400px, line at CSS y=200
+// Top dots (above line): dotTop=120, center=132, dotBottom=144, stem=144→200 (56px), label below at y=283
+// Bottom dots (below line): dotTop=258, center=270, dotBottom=282, stem=200→258 (58px), label above at y=40
 const horizontalPositions = [
   { labelLeft: "0%", labelTop: 250, labelWidth: "17%", dotLeft: "calc(10% - 15px)", dotTop: 120 },
   { labelLeft: "21%", labelTop: 25, labelWidth: "20%", dotLeft: "calc(30% - 15px)", dotTop: 258 },
@@ -74,7 +79,7 @@ export default function ThinkDifferently({ nodes = defaultNodes, variant = "hori
   );
 
   return (
-    <section id="services" className="pt-[5rem] pb-[4rem] bg-[#F6F5FA] overflow-hidden">
+    <section id="services" className="pt-[5rem] pb-[2.5rem] bg-[#F6F5FA] overflow-hidden">
       <style dangerouslySetInnerHTML={{
         __html: `
         @keyframes fiberSpark {
@@ -118,7 +123,7 @@ export default function ThinkDifferently({ nodes = defaultNodes, variant = "hori
           animation: samLoopPulse 6s linear infinite;
         }
       `}} />
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="text-center mb-10 md:mb-10">
           <MotionReveal
             as="h2"
@@ -363,17 +368,21 @@ export default function ThinkDifferently({ nodes = defaultNodes, variant = "hori
                     </feMerge>
                   </filter>
                 </defs>
+                {/* Horizontal line at y=200 */}
                 <line x1="0" y1="200" x2="1100" y2="200" stroke="url(#paint0_linear_2556_899)" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
 
+                {/* Top stems: from bottom of dot (y=144) to y=215 (below line), at x=110,550,990 */}
                 <line x1="110" y1="144" x2="110" y2="235" stroke="url(#verticalStemGradient)" strokeWidth="3" strokeLinecap="butt" vectorEffect="non-scaling-stroke" />
                 <line x1="550" y1="144" x2="550" y2="235" stroke="url(#verticalStemGradient)" strokeWidth="3" strokeLinecap="butt" vectorEffect="non-scaling-stroke" />
                 <line x1="990" y1="144" x2="990" y2="235" stroke="url(#verticalStemGradient)" strokeWidth="3" strokeLinecap="butt" vectorEffect="non-scaling-stroke" />
 
+                {/* Bottom stems: from y=185 (above line) to top of dot (y=258), at x=330,770 */}
                 <line x1="330" y1="165" x2="330" y2="260" stroke="url(#verticalStemGradient)" strokeWidth="3" strokeLinecap="butt" vectorEffect="non-scaling-stroke" />
                 <line x1="770" y1="165" x2="770" y2="260" stroke="url(#verticalStemGradient)" strokeWidth="3" strokeLinecap="butt" vectorEffect="non-scaling-stroke" />
               </svg>
             )}
 
+            {/* The animated horizontal gradient spark overlay */}
             {variant === "horizontal" && (
               <div
                 className="absolute left-0 w-full overflow-hidden z-0"

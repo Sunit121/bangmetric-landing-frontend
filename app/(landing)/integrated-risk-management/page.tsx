@@ -267,7 +267,7 @@ const irmMetrics = [
   },
   {
     icon: "/images/higher-resilience.png",
-    title: "Higher resilienceduring disruptions",
+    title: "Higher resilience during disruptions",
   },
 ];
 

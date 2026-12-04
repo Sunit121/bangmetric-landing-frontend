@@ -107,7 +107,7 @@ export default function Jumpstarts({
                 <h3 className="text-2xl sm:text-3xl font-bold text-black group-hover:text-white mb-5 transition-colors duration-300">
                   {card.title}
                 </h3>
-                <MotionReveal as="p" className="jumpstarts-p text-black group-hover:text-white leading-relaxed transition-colors duration-300">
+                <MotionReveal as="div" className="jumpstarts-p text-black group-hover:text-white leading-relaxed transition-colors duration-300">
                   {card.description}
                 </MotionReveal>
                 {card.tagline && (

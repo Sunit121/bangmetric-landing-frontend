@@ -175,7 +175,7 @@ const irmOverlapCards = [
         Mobile-enabled<br /> Operations
       </>
     ),
-    image: "/images/mobile‑enabled-operations.png",
+    image: "/images/mobile-enabled-operations.png",
     features: [
       "Mobile receiving",
       "Mobile stockroom ops",
@@ -333,7 +333,7 @@ const irmWhyPoints = [
   },
 ];
 
-export default function IntegratedRiskManagement() {
+export default function HardwareAssetManagement() {
   return (
     <>
       <Hero
@@ -389,7 +389,7 @@ export default function IntegratedRiskManagement() {
         metrics={irmMetrics}
         highlightText={
           <>
-            Not because we track more device, but because we track the right things the right way.
+            Not because we track more devices, but because we track the right things the right way.
           </>
         }
         highlightColSpan={2}
@@ -403,7 +403,7 @@ export default function IntegratedRiskManagement() {
       <ITOMWhyChoose
         paragraphs={[
           <React.Fragment key="1">
-            Hardware is everywhere.<br /> Control shouldn’t be optional,
+            Hardware is everywhere.<br /> Control shouldn’t be optional.
           </React.Fragment>,
         ]}
         points={irmWhyPoints}

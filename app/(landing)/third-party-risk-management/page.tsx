@@ -13,12 +13,12 @@ import BottomCTA from "@/components/landing/BottomCTA";
 export const metadata: Metadata = {
   title: "Third-Party Risk Management",
   description:
-    "",
+    "ServiceNow Third-Party Risk Management designed to help organisations onboard, assess, and monitor vendors with clarity, consistency, and confidence.",
   alternates: { canonical: "/third-party-risk-management" },
   openGraph: {
     title: "Third-Party Risk Management | BANGMETRIC",
     description:
-      "",
+      "ServiceNow Third-Party Risk Management designed to help organisations onboard, assess, and monitor vendors with clarity, consistency, and confidence.",
     url: "/third-party-risk-management",
     type: "website",
   },
@@ -35,7 +35,7 @@ const irmIntroHeading = (
       </span>
       <br />
       <span className="text-green">
-        TRPM.
+        TPRM.
       </span>
     </span>
   </>
@@ -325,7 +325,7 @@ const irmWhyPoints = [
   },
 ];
 
-export default function IntegratedRiskManagement() {
+export default function ThirdPartyRiskManagement() {
   return (
     <>
       <Hero

@@ -179,7 +179,7 @@ const irmOverlapCards = [
     features: [
       "Real-time inventory of all software",
       "Normalized, accurate data",
-      "Unified view of installs, rights,and usage",
+      "Unified view of installs, rights, and usage",
     ]
   },
   {
@@ -364,7 +364,7 @@ export default function SoftwareAssetManagement() {
       />
       <Jumpstarts
         cubeImage="/images/sam-jumpstart.png"
-        topAreaClassName="!mb-[15px] !items-flex-center"
+        topAreaClassName="!mb-[15px] !items-center"
         sectionTitle={
           <>
             BANGMETRIC SAM Jumpstarts <br />

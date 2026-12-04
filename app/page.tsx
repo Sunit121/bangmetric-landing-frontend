@@ -1,41 +1,37 @@
-import Link from "next/link";
+import { Navigation } from '@/components/navigation';
+import { ClientTesti } from '@/components/ClientTesti';
+import { MetricsSection } from '@/components/metrics-section';
+import { CustomerSuccessSection } from '@/components/customer-success-section';
+import { LookingForSection } from '@/components/looking-for-section';
+import AreYouLookingForCard from '@/components/are-you-looking-card';
 
-/**
- * Index for this frontend-only sandbox. Not part of the main site — it just
- * links to the three landing pages being worked on.
- */
-const pages = [
-  { href: "/it-operations-management", label: "IT Operations Management (ITOM)" },
-  { href: "/strategic-portfolio-management", label: "Strategic Portfolio Management (SPM)" },
-  { href: "/hr-service-delivery", label: "HR Service Delivery (HRSD)" },
-  { href: "/integrated-risk-management", label: "Integrated Risk Management (IRM)" },
-  { href: "/software-asset-management", label: "Software Asset Management (SAM)" },
-  { href: "/hardware-asset-management", label: "Hardware Asset Management (HAM)" },
-  { href: "/third-party-risk-management", label: "Third Party Risk Management (TPRM)" },
-];
-
-export default function SandboxIndex() {
+import { MarqueeSection } from '@/components/marquee-section';
+import {Event} from '@/components/Event';
+import { TestimonialsSection } from '@/components/testimonials-section';
+import { Footer } from '@/components/footer';
+import Hero_ from '@/components/Hero_';
+import GetInTouch from '@/components/Getintouch';
+import Philosophy from '@/components/philosphy';
+import Jumpstart_ from '@/components/JumpStart_';
+export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F5F5F7] flex items-center justify-center px-4">
-      <div className="max-w-lg w-full">
-        <h1 className="text-[28px] font-bold text-black mb-2">Bangmetric landing pages</h1>
-        <p className="text-[14px] text-gray-500 mb-8">
-          Frontend-only workspace for the three ServiceNow service pages.
-        </p>
-        <ul className="space-y-3">
-          {pages.map((p) => (
-            <li key={p.href}>
-              <Link
-                href={p.href}
-                className="block bg-white rounded-[10px] px-5 py-4 text-[15px] text-black hover:opacity-80 transition"
-              >
-                {p.label}
-                <span className="block text-[13px] text-gray-400 mt-1">{p.href}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <main className="min-h-screen">
+
+
+     <Navigation />
+      <Hero_ />
+   
+      <MetricsSection />
+      {/* <LookingForSection /> */}
+       <Philosophy/>
+      <AreYouLookingForCard/>
+      <MarqueeSection />
+      <CustomerSuccessSection />
+      <ClientTesti />
+      <Event/>
+      {/* <Sponsors/> */}
+      <GetInTouch/>
+      <Footer />
     </main>
   );
 }

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /join
+
+Sitemap: https://bangmetric.com/sitemap.xml

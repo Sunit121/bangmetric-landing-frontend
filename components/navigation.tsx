@@ -1,15 +1,9 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-
-const SERVICE_LINKS = [
-  { href: "/it-operations-management", label: "IT Operations Management" },
-  { href: "/hr-service-delivery", label: "HR Service Delivery" },
-  { href: "/strategic-portfolio-management", label: "Strategic Portfolio Management" },
-];
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
@@ -41,28 +35,10 @@ export function Navigation() {
             </Link>
 
             <div className="relative group">
-              <Link
-                href="/services"
-                className="text-[16px] text-gray-900 hover:text-purple-600 inline-flex items-center gap-1"
-              >
-                Services
-                <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
-              </Link>
 
-              {/* focus-within keeps the menu reachable by keyboard, not just hover */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
-                <div className="w-64 bg-white rounded-lg shadow-lg border border-gray-100 py-2">
-                  {SERVICE_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block px-4 py-2 text-[15px] text-gray-900 hover:bg-purple-50 hover:text-purple-600"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              <Link href="/services" className="text-[16px] text-gray-900 hover:text-purple-600">
+              Services
+              </Link>
             </div>
 
              <Link href="/resources" className="text-[16px] text-gray-900 hover:text-purple-600">
@@ -113,19 +89,6 @@ export function Navigation() {
             <Link href="/services" onClick={() => setOpen(false)}>
               Services
             </Link>
-
-            <div className="flex flex-col gap-3 pl-4 border-l-2 border-gray-100">
-              {SERVICE_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="text-[15px] text-gray-600"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
 
             <Link href="/resources" onClick={() => setOpen(false)}>
               Resources
