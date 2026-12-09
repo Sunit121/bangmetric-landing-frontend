@@ -3,31 +3,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import { fadeUpVariant, staggerContainer } from "./motion-variants";
 
 export default function IndustriesPage() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
-  const contentContainer = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.18,
-      },
-    },
-  };
-
-  const fadeIn = {
-    hidden: { opacity: 0, y: 24 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-      },
-    },
-  };
+  const contentContainer = staggerContainer(0.15);
+  const fadeIn = fadeUpVariant();
 
   return (
     <section className="w-full bg-white pt-32 sm:pt-36 lg:pt-24 pb-8 md:pb-12 overflow-hidden">
@@ -46,26 +29,16 @@ export default function IndustriesPage() {
             INDUSTRIES WE SERVE
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[320px] sm:max-w-[400px] mx-auto -mt-10 sm:-mt-12"
-          >
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <Image
-                src="/images/industries/industries-banner.png"
-                alt="Industries we serve illustration collage"
-                width={1086}
-                height={1448}
-                priority
-                className="w-full h-auto object-contain"
-              />
-            </motion.div>
-          </motion.div>
+          <div className="relative w-full max-w-[320px] sm:max-w-[400px] mx-auto -mt-10 sm:-mt-12">
+            <Image
+              src="/images/industries/industries-banner.png"
+              alt="Industries we serve illustration collage"
+              width={1086}
+              height={1448}
+              priority
+              className="w-full h-auto object-contain"
+            />
+          </div>
 
           <motion.p
             variants={fadeIn}
@@ -80,17 +53,8 @@ export default function IndustriesPage() {
 
         {/* Desktop layout */}
         <div className="hidden lg:flex flex-row items-center justify-between gap-14">
-          <motion.div
-            initial={{ opacity: 0, x: -40, scale: 0.92 }}
-            animate={isInView ? { opacity: 1, x: 0, scale: 1 } : {}}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[50%] flex justify-start"
-          >
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full max-w-full -mt-12"
-            >
+          <div className="w-[50%] flex justify-start">
+            <div className="relative w-full max-w-full -mt-12">
               <Image
                 src="/images/industries/industries-banner.png"
                 alt="Industries we serve illustration collage"
@@ -99,8 +63,8 @@ export default function IndustriesPage() {
                 priority
                 className="w-full h-auto object-contain"
               />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           <motion.div
             variants={contentContainer}

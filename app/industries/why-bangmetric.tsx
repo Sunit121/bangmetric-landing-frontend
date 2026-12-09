@@ -2,6 +2,11 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import {
+  FADE_UP_VIEWPORT,
+  fadeUpVariant,
+  staggerContainer,
+} from "./motion-variants";
 
 const WHY_POINTS = [
   "Simplify operations by automating repetitive tasks and connecting workflows across departments.",
@@ -13,39 +18,8 @@ const WHY_POINTS = [
 ];
 
 export default function WhyBangmetric() {
-  const container = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-      },
-    },
-  };
-
-  const emblemReveal = {
-    hidden: { opacity: 0, scale: 0.85, rotate: -10 },
-    show: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      },
-    },
-  };
+  const container = staggerContainer(0.12);
+  const fadeIn = fadeUpVariant();
 
   return (
     <section className="w-full font-helvetica overflow-hidden">
@@ -56,10 +30,10 @@ export default function WhyBangmetric() {
             variants={container}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={FADE_UP_VIEWPORT}
             className="container mx-auto px-6 flex flex-col items-center text-center"
           >
-            <motion.div variants={fadeUp}>
+            <motion.div variants={fadeIn}>
               <h2 className="text-[28px] sm:text-[32px] leading-tight text-black font-normal">
                 Why <span className="font-bold">BANGMETRIC</span>
               </h2>
@@ -68,23 +42,15 @@ export default function WhyBangmetric() {
               </p>
             </motion.div>
 
-            <motion.div
-              variants={emblemReveal}
-              className="mt-4 relative w-[250px] sm:w-[300px]"
-            >
-              <motion.div
-                animate={{ y: [0, -8, 0], rotate: [0, 3, 0, -3, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Image
-                  src="/images/industries/industries-bottom-icon.png"
-                  alt="BANGMETRIC intelligent automation emblem"
-                  width={646}
-                  height={646}
-                  className="w-full h-auto object-contain"
-                />
-              </motion.div>
-            </motion.div>
+            <div className="mt-4 relative w-[250px] sm:w-[300px]">
+              <Image
+                src="/images/industries/industries-bottom-icon.png"
+                alt="BANGMETRIC intelligent automation emblem"
+                width={646}
+                height={646}
+                className="w-full h-auto object-contain"
+              />
+            </div>
           </motion.div>
         </div>
 
@@ -93,13 +59,12 @@ export default function WhyBangmetric() {
             variants={container}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={FADE_UP_VIEWPORT}
             className="container mx-auto px-6 space-y-4"
           >
             {WHY_POINTS.map((point) => (
-              <motion.li
+              <li
                 key={point}
-                variants={fadeUp}
                 className="flex items-start gap-3.5"
               >
                 <div className="mt-[3px] shrink-0">
@@ -111,10 +76,13 @@ export default function WhyBangmetric() {
                     className="w-[16px] h-[16px] object-contain"
                   />
                 </div>
-                <p className="text-[14px] sm:text-[15px] leading-[1.45] text-[#111111]">
+                <motion.p
+                  variants={fadeIn}
+                  className="text-[14px] sm:text-[15px] leading-[1.45] text-[#111111]"
+                >
                   {point}
-                </p>
-              </motion.li>
+                </motion.p>
+              </li>
             ))}
           </motion.ul>
         </div>
@@ -126,12 +94,12 @@ export default function WhyBangmetric() {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={FADE_UP_VIEWPORT}
           className="container mx-auto px-6"
         >
           <div className="lg:px-8 xl:px-14 flex flex-row items-center justify-between gap-8 lg:gap-12">
             <div className="w-[54%]">
-              <motion.div variants={fadeUp}>
+              <motion.div variants={fadeIn}>
                 <h2 className="md:text-[42px] lg:text-[46px] leading-tight text-black font-normal">
                   Why <span className="font-bold">BANGMETRIC</span>
                 </h2>
@@ -145,9 +113,8 @@ export default function WhyBangmetric() {
                 className="mt-7 space-y-4 lg:space-y-5"
               >
                 {WHY_POINTS.map((point) => (
-                  <motion.li
+                  <li
                     key={point}
-                    variants={fadeUp}
                     className="flex items-start gap-4"
                   >
                     <div className="mt-[3px] shrink-0">
@@ -159,24 +126,19 @@ export default function WhyBangmetric() {
                         className="w-[20px] h-[20px] lg:w-[22px] lg:h-[22px] object-contain"
                       />
                     </div>
-                    <p className="md:text-[18px] lg:text-[19px] leading-[1.45] text-[#111111]">
+                    <motion.p
+                      variants={fadeIn}
+                      className="md:text-[18px] lg:text-[19px] leading-[1.45] text-[#111111]"
+                    >
                       {point}
-                    </p>
-                  </motion.li>
+                    </motion.p>
+                  </li>
                 ))}
               </motion.ul>
             </div>
 
-            <motion.div
-              variants={emblemReveal}
-              className="w-[46%] flex justify-end"
-            >
-              <motion.div
-                animate={{ y: [0, -10, 0], rotate: [0, 3, 0, -3, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.05, rotate: 6 }}
-                className="relative md:w-[420px] lg:w-[500px] xl:w-[540px] cursor-pointer"
-              >
+            <div className="w-[46%] flex justify-end">
+              <div className="relative md:w-[420px] lg:w-[500px] xl:w-[540px]">
                 <Image
                   src="/images/industries/industries-bottom-icon.png"
                   alt="BANGMETRIC intelligent automation emblem"
@@ -184,8 +146,8 @@ export default function WhyBangmetric() {
                   height={646}
                   className="w-full h-auto object-contain"
                 />
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
