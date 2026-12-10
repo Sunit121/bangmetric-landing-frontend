@@ -88,7 +88,7 @@ export default function IndustriesShowcase() {
                             alt=""
                             width={30}
                             height={30}
-                            className="w-full h-full object-contain"
+                            className="w-[100%] h-full object-contain"
                           />
                         </div>
                       </div>
@@ -181,7 +181,7 @@ export default function IndustriesShowcase() {
             className="absolute inset-x-0 top-[76px] bottom-[64px] md:top-[96px] md:bottom-[86px] bg-[#F5F5F6]"
           />
 
-          <div className="relative z-10 container mx-auto px-6">
+          <div className="relative z-10 container mx-auto">
             <motion.div
               variants={cardLabelGrid}
               initial="hidden"
@@ -240,74 +240,76 @@ export default function IndustriesShowcase() {
         </div>
 
         <div ref={detailRef} className="container mx-auto px-6 py-12 md:py-16 lg:py-20">
-          <div className="max-w-[1160px] mx-auto grid grid-cols-1 md:grid-cols-[44%_minmax(0,1fr)] items-center gap-7 lg:gap-12 xl:gap-14 pl-3 md:pl-3.5">
-            <div className="w-full max-w-[460px]">
-              <div className="relative w-full aspect-[4/5] lg:aspect-[7/8]">
+          <div className="lg:px-8 xl:px-10 flex flex-col md:flex-row items-start justify-between gap-8 md:gap-10 lg:gap-12 xl:gap-16">
+            <div className="w-full md:w-[45%]">
+              <div className="relative w-full aspect-[10/11] lg:aspect-square pl-2.5 pb-2.5 lg:pl-3.5 lg:pb-3.5">
                 <div
                   aria-hidden="true"
-                  className="absolute top-3.5 right-3.5 -bottom-2.5 -left-2.5 lg:top-5 lg:right-5 lg:-bottom-3.5 lg:-left-3.5 bg-[#A38CEA]"
+                  className="absolute top-3.5 right-3.5 bottom-0 left-0 lg:top-5 lg:right-5 bg-[#A38CEA]"
                 />
-                <div className="relative w-full h-full overflow-hidden bg-gray-100 shadow-sm">
+                <div className="relative w-full h-full overflow-hidden bg-gray-100 shadow-[0_4px_18px_rgba(0,0,0,0.12)]">
                   <Image
                     src={selectedIndustry.image}
                     alt={selectedIndustry.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 45vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>
               </div>
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedIndustry.id}
-                variants={contentStagger}
-                initial="hidden"
-                animate={isDetailInView ? "show" : "hidden"}
-                exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                className="min-w-0 text-left"
-              >
-                <motion.h2
-                  variants={contentFade}
-                  className="text-[clamp(20px,2.3vw,34px)] font-bold text-black leading-[1.18]"
-                >
-                  {selectedIndustry.title}
-                </motion.h2>
-
-                <motion.p
-                  variants={contentFade}
-                  className="mt-[clamp(10px,1.1vw,16px)] text-[clamp(11.5px,1.15vw,16px)] leading-[1.45] text-[#111111]"
-                >
-                  {selectedIndustry.summary}
-                </motion.p>
-
-                <motion.h3
-                  variants={contentFade}
-                  className="mt-[clamp(14px,1.45vw,22px)] text-[clamp(15px,1.65vw,24px)] font-bold text-black leading-[1.25]"
-                >
-                  ServiceNow Industry Solutions
-                </motion.h3>
-
-                <motion.ul
+            <div className="w-full md:w-[55%] min-w-0 text-left">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedIndustry.id}
                   variants={contentStagger}
-                  className="mt-[clamp(10px,1.05vw,16px)] space-y-[clamp(7px,0.8vw,12px)] pl-5 list-disc marker:text-black"
+                  initial="hidden"
+                  animate={isDetailInView ? "show" : "hidden"}
+                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                  className="w-full text-left"
                 >
-                  {selectedIndustry.solutions.map((solution) => (
-                    <motion.li
-                      key={solution.heading}
-                      variants={contentFade}
-                      className="text-[clamp(11px,1vw,14.5px)] leading-[1.45] text-[#111111]"
-                    >
-                      <span className="font-bold text-black">
-                        {solution.heading}
-                      </span>{" "}
-                      {solution.description}
-                    </motion.li>
-                  ))}
-                </motion.ul>
-              </motion.div>
-            </AnimatePresence>
+                  <motion.h2
+                    variants={contentFade}
+                    className="text-[28px] md:text-[30px] lg:text-[34px] xl:text-[40px] font-bold text-black leading-[1.18]"
+                  >
+                    {selectedIndustry.title}
+                  </motion.h2>
+
+                  <motion.p
+                    variants={contentFade}
+                    className="mt-4 lg:mt-5 xl:mt-6 text-[15px] md:text-[15.5px] lg:text-[18px] xl:text-[22px] leading-[1.4] text-[#111111]"
+                  >
+                    {selectedIndustry.summary}
+                  </motion.p>
+
+                  <motion.h3
+                    variants={contentFade}
+                    className="mt-5 lg:mt-6 xl:mt-7 text-[20px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-bold text-black leading-[1.25]"
+                  >
+                    ServiceNow Industry Solutions
+                  </motion.h3>
+
+                  <motion.ul
+                    variants={contentStagger}
+                    className="mt-4 lg:mt-5 space-y-3.5 lg:space-y-4 xl:space-y-5 pl-5 list-disc marker:text-black"
+                  >
+                    {selectedIndustry.solutions.map((solution) => (
+                      <motion.li
+                        key={solution.heading}
+                        variants={contentFade}
+                        className="text-[13.5px] md:text-[13.5px] lg:text-[16px] xl:text-[20px] leading-[1.45] text-[#111111]"
+                      >
+                        <span className="font-bold text-black">
+                          {solution.heading}
+                        </span>{" "}
+                        {solution.description}
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>
