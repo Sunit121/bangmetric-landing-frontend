@@ -241,7 +241,7 @@ export default function IndustriesShowcase() {
 
         <div ref={detailRef} className="container mx-auto px-6 py-12 md:py-16 lg:py-20">
           <div className="lg:px-8 xl:px-10 flex flex-col md:flex-row items-start justify-between gap-8 md:gap-10 lg:gap-12 xl:gap-16">
-            <div className="w-full md:w-[45%]">
+            <div className="w-full md:w-[50%]">
               <div className="relative w-full aspect-[10/11] lg:aspect-square pl-2.5 pb-2.5 lg:pl-3.5 lg:pb-3.5">
                 <div
                   aria-hidden="true"
@@ -259,7 +259,7 @@ export default function IndustriesShowcase() {
               </div>
             </div>
 
-            <div className="w-full md:w-[55%] min-w-0 text-left">
+            <div className="w-full md:w-[50%] min-w-0 text-left">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedIndustry.id}
