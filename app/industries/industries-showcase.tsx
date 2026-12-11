@@ -248,13 +248,25 @@ export default function IndustriesShowcase() {
                   className="absolute top-3.5 right-3.5 bottom-0 left-0 lg:top-5 lg:right-5 bg-[#A38CEA]"
                 />
                 <div className="relative w-full h-full overflow-hidden bg-gray-100 shadow-[0_4px_18px_rgba(0,0,0,0.12)]">
-                  <Image
-                    src={selectedIndustry.image}
-                    alt={selectedIndustry.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
+                  {INDUSTRIES.map((industry) => {
+                    const isSelected = industry.id === selectedIndustry.id;
+                    return (
+                      <Image
+                        key={industry.id}
+                        src={industry.image}
+                        alt={isSelected ? industry.imageAlt : ""}
+                        aria-hidden={!isSelected}
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className={`object-cover ${
+                          isSelected
+                            ? "opacity-100 z-10"
+                            : "opacity-0 z-0 pointer-events-none"
+                        }`}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             </div>

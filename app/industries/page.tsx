@@ -74,7 +74,7 @@ export default function IndustriesPage() {
           >
             <motion.h1
               variants={fadeIn}
-              className="font-helvetica font-bold uppercase text-black lg:text-[94px] xl:text-[110px] leading-[1.03] tracking-tight"
+              className="font-helvetica font-bold uppercase text-black lg:text-[94px] xl:text-[96px] leading-[1.03] tracking-tight"
             >
               INDUSTRIES <br /> WE SERVE
             </motion.h1>
