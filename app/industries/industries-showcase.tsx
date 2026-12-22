@@ -10,6 +10,7 @@ import {
   fadeUpVariant,
   staggerContainer,
 } from "./motion-variants";
+import { useScrollAccordion } from "./use-scroll-accordion";
 
 const contentStagger = staggerContainer(0.12);
 const contentFade = fadeUpVariant();
@@ -18,7 +19,7 @@ const cardLabelFade = fadeUpVariant();
 
 export default function IndustriesShowcase() {
   const [selectedId, setSelectedId] = useState<string>(INDUSTRIES[0].id);
-  const [openMobileId, setOpenMobileId] = useState<string | null>(null);
+  const { containerRef, openIndexes, toggle } = useScrollAccordion();
   const detailRef = useRef<HTMLDivElement | null>(null);
   const isDetailInView = useInView(detailRef, FADE_UP_VIEWPORT);
 
@@ -28,9 +29,12 @@ export default function IndustriesShowcase() {
   return (
     <section className="w-full bg-white font-helvetica overflow-x-hidden">
       {/* Mobile accordion layout */}
-      <div className="md:hidden container mx-auto px-4 sm:px-6 py-6 space-y-4">
-        {INDUSTRIES.map((industry) => {
-          const isOpen = openMobileId === industry.id;
+      <div
+        ref={containerRef}
+        className="md:hidden container mx-auto px-4 sm:px-6 py-6 space-y-4"
+      >
+        {INDUSTRIES.map((industry, index) => {
+          const isOpen = openIndexes.has(index);
 
           return (
             <div
@@ -40,9 +44,7 @@ export default function IndustriesShowcase() {
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() =>
-                  setOpenMobileId(isOpen ? null : industry.id)
-                }
+                onClick={() => toggle(index)}
                 className="w-full text-left block"
               >
                 <div className="flex items-start gap-4">
@@ -104,52 +106,34 @@ export default function IndustriesShowcase() {
                   </motion.div>
                 </div>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{
-                        height: "auto",
-                        opacity: 1,
-                        transition: {
-                          height: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-                          opacity: {
-                            duration: 0.45,
-                            delay: 0.15,
-                            ease: "easeOut",
-                          },
-                        },
-                      }}
-                      exit={{
-                        height: 0,
-                        opacity: 0,
-                        transition: {
-                          height: { duration: 0.5, ease: [0.4, 0, 0.2, 1] },
-                          opacity: { duration: 0.25, ease: "easeIn" },
-                        },
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <h4 className="mt-5 mb-3.5 text-center text-[15px] sm:text-[17px] font-bold text-black group-hover:text-white transition-colors duration-300">
-                        ServiceNow Industry Solutions
-                      </h4>
+                <div
+                  data-accordion-panel
+                  className={`grid motion-reduce:transition-none ${
+                    isOpen
+                      ? "visible grid-rows-[1fr] opacity-100 [transition:grid-template-rows_0.65s_cubic-bezier(0.22,1,0.36,1),opacity_0.45s_ease-out_0.15s,visibility_0s]"
+                      : "invisible grid-rows-[0fr] opacity-0 [transition:grid-template-rows_0.5s_cubic-bezier(0.4,0,0.2,1),opacity_0.25s_ease-in,visibility_0s_0.5s]"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <h4 className="mt-3 mb-3.5 text-left text-[15px] sm:text-[17px] font-bold text-black group-hover:text-white transition-colors duration-300">
+                      ServiceNow Industry Solutions
+                    </h4>
 
-                      <ul className="space-y-3 pl-5 pr-2 pb-5 list-disc marker:text-black group-hover:marker:text-white">
-                        {industry.solutions.map((solution) => (
-                          <li
-                            key={solution.heading}
-                            className="text-[13px] sm:text-[14px] leading-[1.45] text-[#111111] group-hover:text-white transition-colors duration-300"
-                          >
-                            <span className="font-bold text-black group-hover:text-white transition-colors duration-300">
-                              {solution.heading}
-                            </span>{" "}
-                            {solution.description}
-                          </li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    <ul className="space-y-3 pl-5 pr-2 pb-5 list-disc marker:text-black group-hover:marker:text-white">
+                      {industry.solutions.map((solution) => (
+                        <li
+                          key={solution.heading}
+                          className="text-[13px] sm:text-[14px] leading-[1.45] text-[#111111] group-hover:text-white transition-colors duration-300"
+                        >
+                          <span className="font-bold text-black group-hover:text-white transition-colors duration-300">
+                            {solution.heading}
+                          </span>{" "}
+                          {solution.description}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
 
                 <span
                   aria-hidden="true"
