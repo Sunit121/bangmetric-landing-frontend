@@ -10,7 +10,6 @@ import {
   fadeUpVariant,
   staggerContainer,
 } from "./motion-variants";
-import { useScrollAccordion } from "./use-scroll-accordion";
 
 const contentStagger = staggerContainer(0.12);
 const contentFade = fadeUpVariant();
@@ -19,40 +18,46 @@ const cardLabelFade = fadeUpVariant();
 
 export default function IndustriesShowcase() {
   const [selectedId, setSelectedId] = useState<string>(INDUSTRIES[0].id);
-  const { containerRef, openIndexes, toggle } = useScrollAccordion();
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
   const detailRef = useRef<HTMLDivElement | null>(null);
   const isDetailInView = useInView(detailRef, FADE_UP_VIEWPORT);
 
   const selectedIndustry =
     INDUSTRIES.find((item) => item.id === selectedId) ?? INDUSTRIES[0];
 
+  const toggleCard = (id: string) => {
+    setOpenIds((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  };
+
   return (
     <section className="w-full bg-white font-helvetica overflow-x-hidden">
       {/* Mobile accordion layout */}
-      <div
-        ref={containerRef}
-        className="md:hidden container mx-auto px-4 sm:px-6 py-6 space-y-4"
-      >
-        {INDUSTRIES.map((industry, index) => {
-          const isOpen = openIndexes.has(index);
+      <div className="md:hidden container mx-auto px-4 sm:px-6 py-6 space-y-4">
+        {INDUSTRIES.map((industry) => {
+          const isOpen = openIds.has(industry.id);
 
           return (
             <div
               key={industry.id}
-              className="group relative bg-[#F5F5F5] hover:bg-[#9562EB] rounded-[12px] p-5 sm:p-5 transition-colors duration-300"
+              data-open={isOpen}
+              className="group relative bg-[#F5F5F5] card-active:bg-[#9562EB] rounded-[12px] p-5 sm:p-5 transition-colors duration-300"
             >
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => toggle(index)}
-                className="w-full text-left block"
+                onClick={() => toggleCard(industry.id)}
+                className="w-full text-left block touch-manipulation"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-[114px] sm:w-[136px] shrink-0">
                     <div className="relative w-full aspect-[4/5]">
                       <div
                         aria-hidden="true"
-                        className="absolute top-2 right-2 -bottom-1 -left-1 bg-[#8A54E8] group-hover:bg-white transition-colors duration-300"
+                        className="absolute top-2 right-2 -bottom-1 -left-1 bg-[#8A54E8] group-card-active:bg-white transition-colors duration-300"
                       />
                       <div className="relative w-full h-full overflow-hidden bg-gray-200 shadow-[0_4px_12px_rgba(0,0,0,0.12)]">
                         <Image
@@ -75,7 +80,7 @@ export default function IndustriesShowcase() {
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="relative w-[46px] h-[46px] shrink-0 rounded-[8px] overflow-hidden">
-                        <div className="w-full h-full bg-[#9562EB] p-2 rounded-[8px] flex items-center justify-center transition-opacity duration-300 group-hover:opacity-0">
+                        <div className="w-full h-full bg-[#9562EB] p-2 rounded-[8px] flex items-center justify-center transition-opacity duration-300 group-card-active:opacity-0">
                           <Image
                             src={industry.activeIcon}
                             alt=""
@@ -84,7 +89,7 @@ export default function IndustriesShowcase() {
                             className="w-full h-full object-contain"
                           />
                         </div>
-                        <div className="absolute inset-0 w-full h-full bg-white p-2 rounded-[8px] flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <div className="absolute inset-0 w-full h-full bg-white p-2 rounded-[8px] flex items-center justify-center opacity-0 transition-opacity duration-300 group-card-active:opacity-100">
                           <Image
                             src={industry.mobileHoverIcon}
                             alt=""
@@ -95,19 +100,18 @@ export default function IndustriesShowcase() {
                         </div>
                       </div>
 
-                      <h3 className="text-[15px] sm:text-[19px] font-bold text-black group-hover:text-white leading-[1.2] transition-colors duration-300">
+                      <h3 className="text-[15px] sm:text-[19px] font-bold text-black group-card-active:text-white leading-[1.2] transition-colors duration-300">
                         {industry.title}
                       </h3>
                     </div>
 
-                    <p className="mt-2.5 text-[12.5px] sm:text-[13.5px] leading-[1.4] text-[#1A1A1A] group-hover:text-white transition-colors duration-300">
+                    <p className="mt-2.5 text-[12.5px] sm:text-[13.5px] leading-[1.4] text-[#1A1A1A] group-card-active:text-white transition-colors duration-300">
                       {industry.summary}
                     </p>
                   </motion.div>
                 </div>
 
                 <div
-                  data-accordion-panel
                   className={`grid motion-reduce:transition-none ${
                     isOpen
                       ? "visible grid-rows-[1fr] opacity-100 [transition:grid-template-rows_0.65s_cubic-bezier(0.22,1,0.36,1),opacity_0.45s_ease-out_0.15s,visibility_0s]"
@@ -115,17 +119,17 @@ export default function IndustriesShowcase() {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <h4 className="mt-3 mb-3.5 text-left text-[15px] sm:text-[17px] font-bold text-black group-hover:text-white transition-colors duration-300">
+                    <h4 className="mt-3 mb-3.5 text-left text-[15px] sm:text-[17px] font-bold text-black group-card-active:text-white transition-colors duration-300">
                       ServiceNow Industry Solutions
                     </h4>
 
-                    <ul className="space-y-3 pl-5 pr-2 pb-5 list-disc marker:text-black group-hover:marker:text-white">
+                    <ul className="space-y-3 pl-5 pr-2 pb-5 list-disc marker:text-black group-card-active:marker:text-white">
                       {industry.solutions.map((solution) => (
                         <li
                           key={solution.heading}
-                          className="text-[13px] sm:text-[14px] leading-[1.45] text-[#111111] group-hover:text-white transition-colors duration-300"
+                          className="text-[13px] sm:text-[14px] leading-[1.45] text-[#111111] group-card-active:text-white transition-colors duration-300"
                         >
-                          <span className="font-bold text-black group-hover:text-white transition-colors duration-300">
+                          <span className="font-bold text-black group-card-active:text-white transition-colors duration-300">
                             {solution.heading}
                           </span>{" "}
                           {solution.description}

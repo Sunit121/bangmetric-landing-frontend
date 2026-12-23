@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 
 const config: Config = {
   darkMode: ['class'],
@@ -96,7 +97,22 @@ const config: Config = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // Highlights a card on hover with a mouse, and while it is open on touch
+    // screens. Plain :hover styles make iOS Safari spend the first tap on the
+    // hover effect, so the card would need a second tap to open.
+    plugin(({ addVariant }) => {
+      addVariant('card-active', [
+        '@media (hover: hover) { &:hover }',
+        '@media (hover: none) { &[data-open="true"] }',
+      ]);
+      addVariant('group-card-active', [
+        '@media (hover: hover) { :merge(.group):hover & }',
+        '@media (hover: none) { :merge(.group)[data-open="true"] & }',
+      ]);
+    }),
+  ],
 };
 
 export default config;
